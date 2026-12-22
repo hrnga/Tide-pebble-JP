@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide Pebble JP 設定</title>
+<!--
+  Tide Pebble JP settings page. Source file: edit this, then run `node tools/build_settings.js`
+  to regenerate settings-html.js (the copy bundled into the app, with the station list embedded).
+  No external resources: it must open without a network connection.
+-->
+<style>
+body{margin:0;background:#f2f2f7;font-family:-apple-system,"Hiragino Sans","Noto Sans CJK JP",sans-serif;color:#1c1c1e;font-size:15px}
+.top{background:#fff;padding:16px 18px 10px;font-weight:700;font-size:20px;border-bottom:1px solid #e5e5ea}
+h2{font-size:13px;color:#6e6e73;margin:18px 18px 6px;font-weight:600}
+.card{background:#fff;margin:0 12px;border-radius:12px;overflow:hidden}
+.row{padding:11px 14px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row:last-child{border-bottom:none}
+.seg{display:flex;background:#e5e5ea;border-radius:9px;padding:2px;margin:10px 14px}
+.seg button{flex:1;border:0;background:none;padding:8px 0;border-radius:7px;font-size:14px;color:#1c1c1e}
+.seg button.on{background:#fff;font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.cur{padding:4px 14px 12px}.cur b{font-size:18px}
+.sub{color:#6e6e73;font-size:13px}
+.warn{color:#c93400;font-size:13px;padding:0 14px 10px}
+select{font-size:14px;padding:4px 6px;border:1px solid #c7c7cc;border-radius:8px;background:#fff}
+input[type=checkbox]{width:22px;height:22px}
+.note{font-size:12px;color:#6e6e73;margin:6px 18px 0;line-height:1.5}
+.save{display:block;width:calc(100% - 24px);margin:20px 12px 28px;background:#007aff;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:700;font-size:16px}
+.search{display:block;width:calc(100% - 28px);margin:10px 14px;border:1px solid #c7c7cc;border-radius:9px;padding:9px 10px;font-size:15px;box-sizing:border-box}
+.pref{padding:10px 14px;background:#f7f7f9;font-weight:700;font-size:13px;color:#3a3a3c;border-bottom:1px solid #eee;cursor:pointer}
+.st{padding:10px 14px 10px 24px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;cursor:pointer}
+.st.on{background:#e8f1ff;font-weight:700}
+.near{margin:6px 14px 0;padding:9px 10px;border-radius:9px;background:#eef6ee;font-size:14px;display:flex;align-items:center;gap:6px}
+.near button{margin-left:auto;background:#34c759;color:#fff;border:0;border-radius:7px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.km{color:#6e6e73;font-size:13px}
+.lbl{font-size:12px;font-weight:700;color:#6e6e73;margin:10px 14px 2px}
+.err{color:#c93400;font-weight:700;text-align:center;margin:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="top">Tide Pebble JP 設定</div>
+
+<h2>地点</h2>
+<div class="card">
+  <div class="seg"><button id="modeGps" type="button">GPSで最寄り</button><button id="modeFixed" type="button">観測点を指定</button></div>
+  <div class="cur" id="current"></div>
+  <div class="warn hidden" id="posWarn"></div>
+  <div id="fixedBox" class="hidden">
+    <div class="near hidden" id="nearBox"></div>
+    <input class="search" id="filter" type="search" placeholder="観測点名で絞り込み（例: 小田原 / odawara）">
+    <div id="nearList"></div>
+    <div class="lbl">都道府県から選ぶ</div>
+    <div id="prefList"></div>
+  </div>
+</div>
+
+<h2>表示</h2>
+<div class="card">
+  <div class="row">起動時の表示<select id="startView"><option value="0">1日表示</option><option value="1">時間幅表示</option></select></div>
+  <div class="row">時間幅表示の範囲<span><select id="spanPast"></select> <select id="spanFuture"></select></span></div>
+  <div class="row">ドラッグ後に今へ戻る<select id="dragReturn"><option value="10">10秒</option><option value="30">30秒</option><option value="60">1分</option><option value="120">2分</option><option value="300">5分</option></select></div>
+  <div class="row">「潮止まり」と出す幅<select id="slack"><option value="10">満干の前後10分</option><option value="20">満干の前後20分</option><option value="30">満干の前後30分</option><option value="45">満干の前後45分</option><option value="60">満干の前後1時間</option></select></div>
+  <div class="row">起動時のバックライト<select id="backlight"><option value="0">時計の設定どおり</option><option value="10">10秒</option><option value="20">20秒</option><option value="30">30秒</option><option value="60">1分</option></select></div>
+  <div class="row"><label for="showBar">潮位バー（今の詳細）</label><input type="checkbox" id="showBar"></div>
+  <div class="row"><label for="showWave">波の高さ（沖）</label><input type="checkbox" id="showWave"></div>
+  <div class="row"><label for="showTemp">水温（沖）</label><input type="checkbox" id="showTemp"></div>
+</div>
+<div class="note">時間幅は過去と未来の合計36時間まで。起動時のバックライトは、アプリを開いてから選んだ時間だけ点け、その後は時計の設定に戻ります（長いほど電池を使います）。波の高さ・水温は Open-Meteo の沖合の予測値で、ネット接続が必要です。</div>
+
+<h2>時計の操作</h2>
+<div class="card">
+  <div class="row"><span>上 / 下ボタン</span><span class="sub">前日 / 翌日</span></div>
+  <div class="row"><span>中央ボタン</span><span class="sub">今日に戻る・1日⇔時間幅</span></div>
+  <div class="row"><span>中央ボタン長押し</span><span class="sub">今の詳細</span></div>
+  <div class="row"><b>下ボタン長押し</b><span class="sub"><b>文字の大きさ（標準→大→特大）</b></span></div>
+  <div class="row"><span>戻るボタン</span><span class="sub">今日に戻る・アプリ終了</span></div>
+  <div class="row"><span>画面の左右端をタップ</span><span class="sub">前日 / 翌日</span></div>
+  <div class="row"><span>グラフを横になぞる</span><span class="sub">その時刻の潮位</span></div>
+</div>
+<div class="note">文字の大きさは時計に保存され、次に開いたときも同じです。時計の「クイック起動」（文字盤で上か下ボタンを長押し）にこのアプリを登録すると、すぐ開けます。</div>
+
+<h2>情報</h2>
+<div class="card">
+  <div class="row"><span>潮位</span><span class="sub" id="tideSource"></span></div>
+  <div class="row"><span>波・水温</span><span class="sub">Open-Meteo</span></div>
+</div>
+
+<div class="err hidden" id="error"></div>
+<button class="save" id="save" type="button">設定を保存</button>
+
+<script>
+(function() {
+  'use strict';
+  var STATE = /*STATE*/null;
+  var STATIONS = /*STATIONS*/null;   // [id, 名前, English, 都道府県, lat, lon]
+  var YEAR = /*YEAR*/null;
+  var state = STATE || { settings: {}, position: null, current: null, positionFresh: false };
+  var s = state.settings;
+  var openPref = {};
+
+  function $(id) { return document.getElementById(id); }
+  function byId(id) {
+    for (var i = 0; i < STATIONS.length; i++) if (STATIONS[i][0] === id) return STATIONS[i];
+    return null;
+  }
+  function km(st) {
+    var p = state.position;
+    if (!p) return null;
+    var d = Math.PI / 180;
+    var a = Math.sin((st[4] - p.lat) * d / 2), b = Math.sin((st[5] - p.lon) * d / 2);
+    var h = a * a + Math.cos(p.lat * d) * Math.cos(st[4] * d) * b * b;
+    return 12742 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+  }
+  function nearest(n) {
+    if (!state.position) return [];
+    return STATIONS.map(function(st) { return { st: st, km: km(st) }; })
+      .sort(function(a, b) { return a.km - b.km; }).slice(0, n);
+  }
+  function label(st) {
+    return st[1] + ' <span class="km">' + st[2] + '</span>';
+  }
+  function fmtKm(v) { return v == null ? '' : Math.round(v) + ' km'; }
+
+  function renderCurrent() {
+    var cur = $('current'), warn = $('posWarn');
+    var st, extra = '';
+    warn.className = 'warn hidden';
+    if (s.mode === 'fixed') {
+      st = byId(s.stationId);
+      if (st && state.position) extra = '現在地から ' + fmtKm(km(st));
+    } else {
+      var n = nearest(1)[0];
+      if (n && state.positionFresh) {
+        st = n.st;
+        extra = '現在地から ' + fmtKm(n.km) + '（GPS）';
+      } else {
+        st = byId(state.current);
+        warn.className = 'warn';
+        warn.textContent = st ? '位置を取得できません。前回の観測点（' + st[1] + '）を使います' :
+          '位置を取得できません。「観測点を指定」で観測点を選んでください';
+      }
+    }
+    cur.innerHTML = st ? '<b>' + st[1] + '</b> <span class="sub">' + st[2] + '・' + st[3] + '</span>' +
+      (extra ? '<br><span class="sub">' + extra + '</span>' : '') : '<span class="sub">観測点が選ばれていません</span>';
+  }
+
+  function stationRow(st, right) {
+    var on = s.mode === 'fixed' && s.stationId === st[0];
+    return '<div class="st' + (on ? ' on' : '') + '" data-id="' + st[0] + '"><span>' + label(st) + '</span><span class="km">' +
+      (right || '') + (on ? ' ✓' : '') + '</span></div>';
+  }
+
+  function renderLists() {
+    var q = $('filter').value.trim().toLowerCase();
+    var near = $('nearBox');
+    var n1 = nearest(1)[0];
+    if (n1) {
+      near.className = 'near';
+      near.innerHTML = '<span>📍 最寄り: <b>' + n1.st[1] + '</b> ' + fmtKm(n1.km) + '</span><button type="button" data-id="' +
+        n1.st[0] + '">最寄りにする</button>';
+    } else {
+      near.className = 'near hidden';
+    }
+    var html = '';
+    if (q) {
+      STATIONS.forEach(function(st) {
+        if (st[1].indexOf(q) >= 0 || st[2].toLowerCase().indexOf(q) >= 0) html += stationRow(st, st[3]);
+      });
+      $('nearList').innerHTML = html || '<div class="st sub">見つかりません</div>';
+      $('prefList').innerHTML = '';
+      return;
+    }
+    var near3 = nearest(3);
+    if (near3.length) {
+      html = '<div class="lbl">現在地の近く</div>';
+      near3.forEach(function(n) { html += stationRow(n.st, fmtKm(n.km)); });
+    }
+    $('nearList').innerHTML = html;
+    var prefs = [], groups = {};
+    STATIONS.forEach(function(st) {
+      if (!groups[st[3]]) { groups[st[3]] = []; prefs.push(st[3]); }
+      groups[st[3]].push(st);
+    });
+    var sel = byId(s.stationId);
+    if (sel && openPref[sel[3]] === undefined) openPref[sel[3]] = true;
+    html = '';
+    prefs.forEach(function(p) {
+      var open = !!openPref[p];
+      html += '<div class="pref" data-pref="' + p + '">' + (open ? '▾ ' : '▸ ') + p + '（' + groups[p].length + '）</div>';
+      if (open) groups[p].forEach(function(st) { html += stationRow(st, ''); });
+    });
+    $('prefList').innerHTML = html;
+  }
+
+  function renderMode() {
+    $('modeGps').className = s.mode === 'fixed' ? '' : 'on';
+    $('modeFixed').className = s.mode === 'fixed' ? 'on' : '';
+    $('fixedBox').className = s.mode === 'fixed' ? '' : 'hidden';
+    renderCurrent();
+    if (s.mode === 'fixed') renderLists();
+  }
+
+  function fillSpan() {
+    var past = $('spanPast'), fut = $('spanFuture'), i, html = '';
+    for (i = 0; i <= 12; i++) html += '<option value="' + i + '">過去 ' + i + 'h</option>';
+    past.innerHTML = html;
+    past.value = String(s.spanPast);
+    html = '';
+    for (i = 6; i <= 24; i++) if (i + s.spanPast <= 36) html += '<option value="' + i + '">未来 ' + i + 'h</option>';
+    fut.innerHTML = html;
+    if (s.spanFuture + s.spanPast > 36) s.spanFuture = 36 - s.spanPast;
+    fut.value = String(s.spanFuture);
+  }
+
+  function pick(id) {
+    s.mode = 'fixed';
+    s.stationId = id;
+    $('error').className = 'err hidden';
+    renderMode();
+  }
+
+  $('modeGps').onclick = function() { s.mode = 'gps'; renderMode(); };
+  $('modeFixed').onclick = function() { s.mode = 'fixed'; renderMode(); };
+  $('filter').oninput = renderLists;
+  document.body.addEventListener('click', function(e) {
+    var t = e.target;
+    while (t && t !== document.body) {
+      if (t.getAttribute && t.getAttribute('data-id')) { pick(t.getAttribute('data-id')); return; }
+      if (t.getAttribute && t.getAttribute('data-pref')) {
+        var p = t.getAttribute('data-pref');
+        openPref[p] = !openPref[p];
+        renderLists();
+        return;
+      }
+      t = t.parentNode;
+    }
+  });
+  $('spanPast').onchange = function() { s.spanPast = +this.value; fillSpan(); };
+  $('spanFuture').onchange = function() { s.spanFuture = +this.value; };
+  ['startView', 'dragReturn', 'slack', 'backlight'].forEach(function(k) {
+    $(k).value = String(s[k]);
+    $(k).onchange = function() { s[k] = +this.value; };
+  });
+  ['showBar', 'showWave', 'showTemp'].forEach(function(k) {
+    $(k).checked = !!s[k];
+    $(k).onchange = function() { s[k] = this.checked; };
+  });
+  $('tideSource').textContent = '気象庁 潮位表（' + YEAR + '年版）から推算';
+
+  $('save').onclick = function() {
+    if (s.mode === 'fixed' && !byId(s.stationId)) {
+      $('error').textContent = '観測点を選んでください';
+      $('error').className = 'err';
+      return;
+    }
+    var out = encodeURIComponent(JSON.stringify(s));
+    document.location = 'pebblejs://close#' + out;
+  };
+
+  fillSpan();
+  renderMode();
+}());
+</script>
+</body>
+</html>

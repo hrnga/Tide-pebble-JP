@@ -1,0 +1,103 @@
+{
+  "name": "tide-pebble-jp",
+  "author": "jumper",
+  "version": "0.1.1",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {},
+  "pebble": {
+    "displayName": "Tide Pebble JP",
+    "uuid": "a09f1b09-9305-4d72-af59-a9ae2a2beb9e",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "emery"
+    ],
+    "watchapp": {
+      "watchface": false,
+      "configurable": true
+    },
+    "messageKeys": [
+      "station",
+      "day",
+      "config",
+      "marine",
+      "status",
+      "hello",
+      "request_day"
+    ],
+    "capabilities": [
+      "configurable",
+      "location"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "png",
+          "name": "IMAGE_MENU_ICON",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        },
+        {
+          "type": "font",
+          "name": "FONT_JP_10",
+          "file": "fonts/NotoSansJP-Bold-subset.otf",
+          "characterRegex": "[ -~大中小長若潮日月火水木金土満干今上下げ差止まり出入沖波温あと↑↓▶−〜…°·]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_JP_12",
+          "file": "fonts/NotoSansJP-Bold-subset.otf",
+          "characterRegex": "[ -~大中小長若潮日月火水木金土満干今上下げ差止まり出入沖波温あと↑↓▶−〜…°·]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_JP_14",
+          "file": "fonts/NotoSansJP-Bold-subset.otf",
+          "characterRegex": "[ -~大中小長若潮日月火水木金土満干今上下げ差止まり出入沖波温あと↑↓▶−〜…°·]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_JP_15",
+          "file": "fonts/NotoSansJP-Bold-subset.otf",
+          "characterRegex": "[ -~大中小長若潮日月火水木金土満干今上下げ差止まり出入沖波温あと↑↓▶−〜…°·]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_JP_16",
+          "file": "fonts/NotoSansJP-Bold-subset.otf",
+          "characterRegex": "[ -~大中小長若潮日月火水木金土満干今上下げ差止まり出入沖波温あと↑↓▶−〜…°·]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_JP_17",
+          "file": "fonts/NotoSansJP-Bold-subset.otf",
+          "characterRegex": "[ -~大中小長若潮日月火水木金土満干今上下げ差止まり出入沖波温あと↑↓▶−〜…°·]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_JP_20",
+          "file": "fonts/NotoSansJP-Bold-subset.otf",
+          "characterRegex": "[ -~大中小長若潮日月火水木金土満干今上下げ差止まり出入沖波温あと↑↓▶−〜…°·]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_JP_24",
+          "file": "fonts/NotoSansJP-Bold-subset.otf",
+          "characterRegex": "[ -~大中小長若潮日月火水木金土満干今上下げ差止まり出入沖波温あと↑↓▶−〜…°·]"
+        },
+        {
+          "type": "font",
+          "name": "FONT_JP_40",
+          "file": "fonts/NotoSansJP-Bold-subset.otf",
+          "characterRegex": "[ -~大中小長若潮日月火水木金土満干今上下げ差止まり出入沖波温あと↑↓▶−〜…°·]"
+        }
+      ]
+    }
+  }
+}

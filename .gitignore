@@ -1,0 +1,13 @@
+build/*
+**/build/*
+# release pbw files are archived per version outside git (see implementation plan)
+.lock-waf_*
+**/.lock-waf_*
+.claude/
+**/.claude/
+.tmp/
+**/.tmp/
+design/
+
+# Specification and plan documents are kept outside the repository
+docs/
