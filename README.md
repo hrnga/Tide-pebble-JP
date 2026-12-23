@@ -36,20 +36,24 @@ Station data is rebuilt each year with `tools/build_stations.py`, `tools/fit_jma
 
 ## Data sources / 出典
 
-- Tides: 気象庁 潮位表 (Japan Meteorological Agency tide tables), harmonic constants 2026 —
-  https://www.data.jma.go.jp/kaiyou/db/tide/suisan/
-- Wave height and sea temperature: Open-Meteo Marine API — https://open-meteo.com/
+- Tides: computed from the Japan Meteorological Agency tide tables (harmonic constants, 2026).
+  出典：気象庁ホームページ（https://www.data.jma.go.jp/kaiyou/db/tide/suisan/）の潮位表・調和定数を加工して作成
+- Wave height and sea temperature: [Weather data by Open-Meteo.com](https://open-meteo.com/),
+  licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Tide names: following surf-life's tide calendars — https://surf-life.blue/
 - Font: Noto Sans CJK JP (SIL Open Font License 1.1), subset in `app/resources/fonts`
 
 ## Acknowledgements / 謝辞
 
 The idea and screen layout were inspired by [TidePebble](https://github.com/gordonbazeley/tidepebble)
-by Gordon Bazeley. Tide Pebble JP is written from scratch and does not use its code. Thank you for
-the original app.
+by Gordon Bazeley. Tide Pebble JP is written from scratch and does not use its code. Gordon kindly
+gave permission to publish this app and to use the name
+([gordonbazeley/tidepebble#1](https://github.com/gordonbazeley/tidepebble/issues/1), December 2026).
+Thank you for the original app.
 
 画面の着想は [TidePebble](https://github.com/gordonbazeley/tidepebble)(Gordon Bazeley 氏)から得ています。
-本アプリはそのコードを使わずに新しく書いています。
+本アプリはそのコードを使わずに新しく書いています。公開とアプリ名の使用は、2026年12月に Gordon 氏から許可をいただきました
+（[gordonbazeley/tidepebble#1](https://github.com/gordonbazeley/tidepebble/issues/1)）。
 
 ## License
 
