@@ -7,7 +7,7 @@ work without a network and can be checked against JMA's published tide tables.
 Pebble Time 2（emery）向けの日本の釣り人のための潮汐アプリです。気象庁の潮位表 全239地点の調和定数から
 スマホ上で潮位を推算するので、ネットがなくても表示でき、気象庁の潮位表と数字で照合できます。
 
-Version: **v0.1.1** (trial build before checks on a real watch / 実機確認前の試用版)
+Version: **v0.1.2** (trial build before checks on a real watch / 実機確認前の試用版)
 
 ## Features / 機能
 

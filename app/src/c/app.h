@@ -6,7 +6,7 @@
 #pragma once
 #include <pebble.h>
 
-#define APP_VERSION "v0.1.1"
+#define APP_VERSION "v0.1.2"
 
 #define MIN_PER_DAY 1440
 #define DAY_POINTS 145          // heights every 10 minutes, 00:00 … 24:00
