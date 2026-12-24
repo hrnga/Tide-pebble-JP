@@ -9,6 +9,14 @@ Pebble Time 2（emery）向けの日本の釣り人のための潮汐アプリ�
 
 Version: **v0.1.2** — version history / バージョン履歴: [CHANGELOG.md](CHANGELOG.md)
 
+## Screens / 画面
+
+| 1日表示（今日）<br>Day view (today) | 時間幅表示<br>Time-span view | グラフをなぞる<br>Dragging on the graph |
+| :---: | :---: | :---: |
+| ![1日表示（今日）](screenshots/emery_1_day_today.png) | ![時間幅表示](screenshots/emery_2_time_span.png) | ![グラフをなぞる](screenshots/emery_3_drag.png) |
+| **ほかの日の1日表示<br>Day view (another day)** | **「今」画面<br>Now screen** | |
+| ![ほかの日の1日表示](screenshots/emery_4_day_other.png) | ![「今」画面](screenshots/emery_5_now_all.png) | |
+
 ## Features / 機能
 
 - One-day tide graph (±30 days) and a time-span view around now, fixed metre axis per station,
